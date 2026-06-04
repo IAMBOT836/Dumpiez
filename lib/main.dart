@@ -149,7 +149,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
       final String year = now.year.toString();
       final String month = now.month.toString().padLeft(2, '0');
       final String day = now.day.toString().padLeft(2, '0');
-      final String fileName = 'dump_${year}_${month}_${day}.jpg';
+      final String fileName = 'dump_${year}_${month}_$day.jpg';
       final String permanentPath = '${appDocDir.path}/$fileName';
       
       // Copy the file to the permanent location
@@ -471,7 +471,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             final String year = now.year.toString();
             final String month = now.month.toString().padLeft(2, '0');
             final String day = now.day.toString().padLeft(2, '0');
-            final String fileName = 'dump_${year}_${month}_${day}.jpg';
+            final String fileName = 'dump_${year}_${month}_$day.jpg';
             final String permanentPath = '${appDocDir.path}/$fileName';
             
             final File dummyFile = File(permanentPath);
