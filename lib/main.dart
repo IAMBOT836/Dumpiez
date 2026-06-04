@@ -2,6 +2,7 @@ import 'dart:io'; // Needed to reference physical image files on disk
 import 'package:camera/camera.dart'; // Official Flutter camera package
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart'; // Fetch local application storage directories
+import 'package:dumpiez/gallery_screen.dart'; // Monthly calendar gallery screen
 
 /// The entry point of the Flutter application.
 void main() {
@@ -206,31 +207,58 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             children: [
               
               // ==========================================
-              // PART 1: HEADER SECTION (Logo & Description)
+              // PART 1: HEADER SECTION (Logo, Gallery Navigation, & Description)
               // ==========================================
               Column(
                 children: [
-                  const SizedBox(height: 40.0),
+                  const SizedBox(height: 20.0),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
-                        'Dump',
-                        style: TextStyle(
-                          fontSize: 42.0,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: -1.5,
-                          color: Colors.white,
-                        ),
+                      // Spacer to perfectly center the logo
+                      const SizedBox(width: 48.0),
+                      
+                      // Centered Logo
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Text(
+                            'Dump',
+                            style: TextStyle(
+                              fontSize: 42.0,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: -1.5,
+                              color: Colors.white,
+                            ),
+                          ),
+                          Text(
+                            'iez',
+                            style: TextStyle(
+                              fontSize: 42.0,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: -1.5,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                          ),
+                        ],
                       ),
-                      Text(
-                        'iez',
-                        style: TextStyle(
-                          fontSize: 42.0,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: -1.5,
-                          color: Theme.of(context).colorScheme.primary,
+                      
+                      // Sleek Calendar/History Gallery Icon Button
+                      IconButton(
+                        icon: const Icon(
+                          Icons.calendar_month_outlined,
+                          size: 28.0,
                         ),
+                        color: Colors.white.withValues(alpha: 0.85),
+                        tooltip: 'View History Gallery',
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const GalleryScreen(),
+                            ),
+                          );
+                        },
                       ),
                     ],
                   ),
